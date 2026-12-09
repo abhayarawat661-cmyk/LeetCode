@@ -1,20 +1,29 @@
 class Solution {
 public:
-    void solve(vector<string>& ans, string s, int open, int close, int n) {
+    bool isValid(string s) {
+        int count = 0;
+        for (char c : s) {
+            if (c == '(')
+                count++;
+            else
+                count--;
+            if (count < 0)
+                return false;
+        }
+        return count == 0;
+    }
+    void generate(vector<string>& ans, string s, int n) {
         if (s.length() == 2 * n) {
-            ans.push_back(s);
+            if (isValid(s))
+                ans.push_back(s);
             return;
         }
-        if (open < n) {
-            solve(ans, s + '(', open + 1, close, n);
-        }
-        if (close < open) {
-            solve(ans, s + ')', open, close + 1, n);
-        }
+        generate(ans, s + '(', n);
+        generate(ans, s + ')', n);
     }
     vector<string> generateParenthesis(int n) {
         vector<string> ans;
-        solve(ans, "", 0, 0, n);
+        generate(ans, "", n);
         return ans;
     }
 };
